@@ -1,0 +1,17 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build fridge.koplugin.zip
+        run: zip -r fridge.koplugin.zip fridge.koplugin -x 'fridge.koplugin/defaults.lua'
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: fridge.koplugin.zip
+          generate_release_notes: true

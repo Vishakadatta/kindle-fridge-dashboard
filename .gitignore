@@ -1,0 +1,6 @@
+# Personal settings and secrets: never commit
+fridge.koplugin/defaults.lua
+fridge-todoist.txt
+*.token
+._*
+.DS_Store
